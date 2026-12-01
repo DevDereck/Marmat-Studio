@@ -224,14 +224,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const card = btn.closest('.product-card');
     const dateInput = card.querySelector('.order-date');
     const phraseInput = card.querySelector('.order-phrase');
+    const productImage = card.querySelector('img');
 
     const dateVal = dateInput && dateInput.value ? dateInput.value : 'Por coordinar con Marmat';
     const phraseVal = phraseInput && phraseInput.value.trim() !== '' ? phraseInput.value.trim() : 'Por definir con Marmat';
+    const productImageUrl = productImage ? productImage.currentSrc || productImage.src : '';
 
     const message = 
       `Hola Marmat Studio! Deseo cotizar el siguiente producto del catálogo:\n\n` +
       `🌸 Producto: ${productName}\n` +
       `💰 Precio de referencia: ${price}\n` +
+      (productImageUrl ? `🖼️ Ver imagen del arreglo:\n${productImageUrl}\n` : '') +
       `📅 Fecha estimada de entrega GAM: ${dateVal}\n` +
       `📝 Frase en el globo / dedicatoria: "${phraseVal}"\n\n` +
       `¿Me podrían confirmar disponibilidad de agenda y zona de entrega? ¡Gracias!`;
